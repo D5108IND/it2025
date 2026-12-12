@@ -24,9 +24,9 @@
 2. Відкрийте `01_users_roles.sql` і виконайте його під адміністратором БД.
 3. У psql задайте паролі інтерактивно:
    ```sql
-   \\password db_admin_user
-   \\password db_operator_user
-   \\password db_reader_user
+   \password db_admin_user
+   \password db_operator_user
+   \password db_reader_user
    ```
 4. Перевірте список ролей і членство запитами наприкінці SQL-файлу.
 5. Для перевірки обмежень підключіться окремо як `db_reader_user`: SELECT має працювати, а INSERT/UPDATE — бути забороненими. Оператор може змінювати дані, але не має адміністративних прав на структуру БД.
