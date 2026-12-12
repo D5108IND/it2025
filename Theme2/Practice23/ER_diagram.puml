@@ -1,0 +1,108 @@
+@startuml
+' Практична робота 2.3 — військова інформаційно-аналітична система
+hide circle
+skinparam linetype ortho
+skinparam entity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+entity "Підрозділи\n(Units)" as Units {
+  * unit_id : BIGINT <<PK>>
+  --
+  * unit_code : VARCHAR(30) <<UNIQUE>>
+  * name : VARCHAR(150)
+  location : VARCHAR(150)
+  created_at : TIMESTAMP
+}
+
+entity "Техніка\n(Equipment)" as Equipment {
+  * equipment_id : BIGINT <<PK>>
+  --
+  * inventory_number : VARCHAR(50) <<UNIQUE>>
+  * name : VARCHAR(150)
+  equipment_type : VARCHAR(80)
+  status : VARCHAR(30)
+  last_service_date : DATE
+  unit_id : BIGINT <<FK>>
+}
+
+entity "Особовий склад\n(Personnel)" as Personnel {
+  * personnel_id : BIGINT <<PK>>
+  --
+  * full_name : VARCHAR(150)
+  rank : VARCHAR(80)
+  role : VARCHAR(80)
+  unit_id : BIGINT <<FK>>
+}
+
+entity "Маршрути\n(Routes)" as Routes {
+  * route_id : BIGINT <<PK>>
+  --
+  * route_code : VARCHAR(40) <<UNIQUE>>
+  origin : VARCHAR(150)
+  destination : VARCHAR(150)
+  distance_km : NUMERIC(10,2)
+  created_at : TIMESTAMP
+}
+
+entity "Техніка на маршрутах\n(Route_Equipment)" as RouteEquipment {
+  * route_id : BIGINT <<PK, FK>>
+  * equipment_id : BIGINT <<PK, FK>>
+  --
+  assigned_at : TIMESTAMP
+  completed_at : TIMESTAMP
+}
+
+entity "Звіти\n(Reports)" as Reports {
+  * report_id : BIGINT <<PK>>
+  --
+  * report_number : VARCHAR(50) <<UNIQUE>>
+  * title : VARCHAR(200)
+  report_date : DATE
+  report_type : VARCHAR(50)
+  content : TEXT
+  unit_id : BIGINT <<FK>>
+}
+
+entity "Маршрути у звітах\n(Report_Routes)" as ReportRoutes {
+  * report_id : BIGINT <<PK, FK>>
+  * route_id : BIGINT <<PK, FK>>
+}
+
+entity "Операції\n(Operations)" as Operations {
+  * operation_id : BIGINT <<PK>>
+  --
+  * operation_name : VARCHAR(200)
+  plan : TEXT
+  result : TEXT
+  status : VARCHAR(30)
+  start_date : DATE
+  end_date : DATE
+  unit_id : BIGINT <<FK>>
+  route_id : BIGINT <<FK>>
+}
+
+Units ||--o{ Equipment : "закріплює"
+Units ||--o{ Personnel : "має у складі"
+Equipment ||--o{ RouteEquipment
+Routes ||--o{ RouteEquipment
+Units ||--o{ Reports : "формує"
+Reports ||--o{ ReportRoutes
+Routes ||--o{ ReportRoutes
+Units ||--o{ Operations : "виконує"
+Routes o|--o{ Operations : "використовується в"
+
+note right of RouteEquipment
+  Зв'язок M:N між технікою
+  та маршрутами реалізовано
+  через проміжну таблицю.
+end note
+
+note bottom of ReportRoutes
+  Один звіт може містити
+  декілька маршрутів,
+  маршрут може згадуватися
+  у декількох звітах.
+end note
+@enduml
