@@ -1,7 +1,7 @@
 -- Практична робота 2.5
 -- Створення ролей і користувачів та надання мінімально необхідних прав.
 -- Запускати після підключення саме до навчальної БД practice_23.
--- Паролі задавайте окремо через psql: \\password db_admin_user тощо.
+-- Паролі задавайте окремо через psql: \password db_admin_user тощо.
 -- Не зберігайте паролі у GitHub або SQL-файлах.
 
 DO $$
@@ -78,6 +78,6 @@ WHERE granted.rolname IN ('db_admin', 'db_operator', 'db_reader')
 ORDER BY member.rolname;
 
 -- Після виконання у psql задайте паролі інтерактивно:
--- \\password db_admin_user
--- \\password db_operator_user
--- \\password db_reader_user
+-- \password db_admin_user
+-- \password db_operator_user
+-- \password db_reader_user
