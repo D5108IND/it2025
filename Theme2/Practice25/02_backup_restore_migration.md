@@ -49,7 +49,7 @@ pg_restore -h localhost -p 5432 -U postgres -d practice_23_restore -v practice_2
 Перевірте результат:
 
 ```bash
-psql -h localhost -p 5432 -U postgres -d practice_23_restore -c "\\dt"
+psql -h localhost -p 5432 -U postgres -d practice_23_restore -c "\dt"
 psql -h localhost -p 5432 -U postgres -d practice_23_restore -c "SELECT COUNT(*) FROM units;"
 ```
 
